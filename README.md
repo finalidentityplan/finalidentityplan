@@ -1,27 +1,33 @@
-# 最终身份计划 · Final Identity Plan
+# Final Identity Plan · 最终身份计划
 
-> 抗量子的公钥身份：安全性只假设 —— **四个构造不同的哈希函数中，至少一个未被攻破**。
+**English** | [简体中文](README.zh.md)
 
-`K`（35 字节）→ 44 个 BIP39 单词 → 四槽派生 → 四组 SLH-DSA-256s 密钥（SHA-2 / SHAKE / BLAKE2b / Skein）→ 256 字节公钥集合 = 公开身份。签名是四路 AND：任意一路失败即整体拒绝。
+> A post-quantum public-key identity project. Current version: **v1**.
 
-- 官网：**[finalidentityplan.org](https://finalidentityplan.org)**
-- 在线演示：**[demo.finalidentityplan.org](https://demo.finalidentityplan.org)**
-  核心协议（C）与分发函排版（Rust）以两个 WebAssembly 在浏览器内运行，数据不出本机。
+The v1 construction: root secret `K` (35 bytes) → 44 BIP39 words → four-slot derivation → four SLH-DSA-256s keys (SHA-2 / SHAKE / BLAKE2b / Skein) → a 256-byte public key set as the public identity. Signing is a four-way AND: any single failure rejects the whole thing, so security only assumes that at least one of the four hashes remains unbroken.
 
-## 仓库
+> The four-hash layout, the 44-word mnemonic and the 256-byte key set are **choices of v1, not the definition of the project**. Later versions may change parameters, hashes or mnemonic length; what should stay is the idea of "multi-hash hedging plus a master secret you can back up offline".
 
-| 层 | 仓库 | 内容 |
+- Website: **[finalidentityplan.org](https://finalidentityplan.org)**
+- Live demo: **[demo.finalidentityplan.org](https://demo.finalidentityplan.org)**
+  The v1 C core and the Rust layout engine run as two WebAssembly modules inside the browser; no data leaves the machine.
+
+## v1 repositories
+
+| layer | repository | content |
 |---|---|---|
-| 规范 | [v1-core-spec](/v1-core-spec) | 核心协议、API 手册、规范性测试向量 |
-| 规范 | [v1-shell-cert-spec](/v1-shell-cert-spec) | 证书编码：Crockford Base32、Data Matrix 分片 |
-| 规范 | [v1-shell-icons-spec](/v1-shell-icons-spec) | 公钥哈希图标映射，256 个 SVG 资产 |
-| 实现 | [v1-core-reference-implementation](/v1-core-reference-implementation) | C11 参考实现，15 个公开函数 |
-| 实现 | [v1-shell-paper-generator](/v1-shell-paper-generator) | 证书 → A4 分发函，Rust（原生 + wasm） |
-| 站点 | [v1-homepage](/v1-homepage) | 官网单页 |
-| 站点 | [v1-demo](/v1-demo) | 浏览器演示 |
+| spec | [v1-core-spec](/v1-core-spec) | core protocol, API manual, normative test vector |
+| spec | [v1-shell-cert-spec](/v1-shell-cert-spec) | certificate encoding: Crockford Base32, Data Matrix fragments |
+| spec | [v1-shell-icons-spec](/v1-shell-icons-spec) | public-key hash icon mapping, 256 SVG assets |
+| implementation | [v1-core-reference-implementation](/v1-core-reference-implementation) | C11 reference implementation, 15 public functions |
+| implementation | [v1-shell-paper-generator](/v1-shell-paper-generator) | certificate → A4 distribution letter, Rust (native + wasm) |
+| site | [v1-homepage](/v1-homepage) | the public homepage |
+| site | [v1-demo](/v1-demo) | browser demo |
 
-## 实现方式 · How this was built
+## How this was built
 
-协议与字节格式由人类设计；**文档编纂与代码实现大部分由 LLM（DeepSeek-V4.1-Flash）完成**。
+The protocol and its byte formats are human design. **Most of the documentation and the code was produced by an LLM (DeepSeek-V4.1-Flash).**
 
-The protocol and its byte formats are human design. **Most of the documentation and the code was produced by an LLM (DeepSeek-V4.1-Flash)**.
+## License
+
+Specifications are CC BY 4.0; implementations are Apache-2.0; the homepage and the icon assets are CC0. Each repository carries its own `LICENSE`.
