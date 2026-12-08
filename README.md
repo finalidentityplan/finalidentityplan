@@ -22,6 +22,6 @@
 
 ## 实现方式 · How this was built
 
-协议与全部字节格式由人类设计；**文档编纂与代码实现大部分由 LLM（DeepSeek-V4.1-Flash）完成**。
+协议与字节格式由人类设计；**文档编纂与代码实现大部分由 LLM（DeepSeek-V4.1-Flash）完成**。
 
-The protocol and every byte format are human design. **Most of the documentation and the code was produced by an LLM (DeepSeek-V4.1-Flash)**.
+The protocol and its byte formats are human design. **Most of the documentation and the code was produced by an LLM (DeepSeek-V4.1-Flash)**.
