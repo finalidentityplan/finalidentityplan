@@ -2,17 +2,17 @@
 
 [English](README.md) | **简体中文**
 
-> 一个抗量子（post-quantum）的公钥身份项目。当前版本：**v1**。
-
-v1 的构造：根秘密 `K`（35 字节）→ 44 个 BIP39 单词 → 四槽派生 → 四组 SLH-DSA-256s 密钥（SHA-2 / SHAKE / BLAKE2b / Skein）→ 256 字节公钥集合作为公开身份。签名是四路 AND：任意一路失败即整体拒绝，因此安全性只假设这四个哈希里至少一个未被攻破。
-
-> 四路哈希、44 词助记词、256 字节公钥集合，**都是 v1 的具体选择，不是这个项目的定义**。后续版本可以换参数、换哈希、换助记词长度；需要保持的是「多重哈希对冲 + 可离线备份的主秘密」这个思路。
+一个抗量子（post-quantum）的公钥身份项目。
 
 - 官网：**[finalidentityplan.org](https://finalidentityplan.org)**
 - 在线演示：**[demo.finalidentityplan.org](https://demo.finalidentityplan.org)**
   v1 的 C 核心与 Rust 排版引擎以两个 WebAssembly 在浏览器内运行，数据不出本机。
 
-## v1 仓库
+## v1
+
+当前版本。根秘密 `K`（35 字节）→ 44 个 BIP39 单词 → 四槽派生 → 四组 SLH-DSA-256s 密钥（SHA-2 / SHAKE / BLAKE2b / Skein）→ 256 字节公钥集合作为公开身份。签名是四路 AND：任意一路失败即整体拒绝，因此安全性只假设这四个哈希里至少一个未被攻破。
+
+### 仓库
 
 | 层 | 仓库 | 内容 |
 |---|---|---|

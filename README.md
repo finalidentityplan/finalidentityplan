@@ -2,17 +2,17 @@
 
 **English** | [简体中文](README.zh.md)
 
-> A post-quantum public-key identity project. Current version: **v1**.
-
-The v1 construction: root secret `K` (35 bytes) → 44 BIP39 words → four-slot derivation → four SLH-DSA-256s keys (SHA-2 / SHAKE / BLAKE2b / Skein) → a 256-byte public key set as the public identity. Signing is a four-way AND: any single failure rejects the whole thing, so security only assumes that at least one of the four hashes remains unbroken.
-
-> The four-hash layout, the 44-word mnemonic and the 256-byte key set are **choices of v1, not the definition of the project**. Later versions may change parameters, hashes or mnemonic length; what should stay is the idea of "multi-hash hedging plus a master secret you can back up offline".
+A post-quantum public-key identity project.
 
 - Website: **[finalidentityplan.org](https://finalidentityplan.org)**
 - Live demo: **[demo.finalidentityplan.org](https://demo.finalidentityplan.org)**
   The v1 C core and the Rust layout engine run as two WebAssembly modules inside the browser; no data leaves the machine.
 
-## v1 repositories
+## v1
+
+The current version. Root secret `K` (35 bytes) → 44 BIP39 words → four-slot derivation → four SLH-DSA-256s keys (SHA-2 / SHAKE / BLAKE2b / Skein) → a 256-byte public key set as the public identity. Signing is a four-way AND: any single failure rejects the whole thing, so security only assumes that at least one of the four hashes remains unbroken.
+
+### Repositories
 
 | layer | repository | content |
 |---|---|---|
